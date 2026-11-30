@@ -3,12 +3,13 @@ services:
   - type: web
     name: lostandfound
     runtime: python
-    pythonVersion: 3.14.3
     plan: free
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input
     startCommand: python manage.py migrate --noinput && gunicorn config.wsgi:application
     autoDeploy: true
     envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.3
       - key: DJANGO_SETTINGS_MODULE
         value: config.settings
       - key: DEBUG
