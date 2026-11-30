@@ -10,35 +10,42 @@
 
         <form method="POST">
             {% csrf_token %}
+            {{ form.non_field_errors }}
 
             <div class="input-group">
-                <label>First Name</label>
-                <input type="text" name="first_name" placeholder="Enter your first name" required>
+                {{ form.first_name.label_tag }}
+                {{ form.first_name }}
+                {{ form.first_name.errors }}
             </div>
 
             <div class="input-group">
-                <label>Last Name</label>
-                <input type="text" name="last_name" placeholder="Enter your last name" required>
+                {{ form.last_name.label_tag }}
+                {{ form.last_name }}
+                {{ form.last_name.errors }}
             </div>
 
             <div class="input-group">
-                <label>Email</label>
-                <input type="email" name="email" placeholder="Enter your email" required>
+                {{ form.email.label_tag }}
+                {{ form.email }}
+                {{ form.email.errors }}
             </div>
 
             <div class="input-group">
-                <label>Username</label>
-                <input type="text" name="username" placeholder="Choose a username" required>
+                {{ form.username.label_tag }}
+                {{ form.username }}
+                {{ form.username.errors }}
             </div>
 
             <div class="input-group">
-                <label>Password</label>
-                <input type="password" name="password" placeholder="Enter password" required>
+                {{ form.password1.label_tag }}
+                {{ form.password1 }}
+                {{ form.password1.errors }}
             </div>
 
             <div class="input-group">
-                <label>Confirm Password</label>
-                <input type="password" name="cpassword" placeholder="Confirm password" required>
+                {{ form.password2.label_tag }}
+                {{ form.password2 }}
+                {{ form.password2.errors }}
             </div>
 
             <button type="submit">Register</button>

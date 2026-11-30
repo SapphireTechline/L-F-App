@@ -7,6 +7,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth import login,logout,authenticate
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
+from core.forms import RegistrationForm
 
 
 
@@ -123,21 +124,12 @@ def all_item(request):
     return render(request,"allitem.html",context)
 
 def register(request):
-    if request.method == 'POST':
-        fname=request.POST.get('first_name')
-        lname=request.POST.get('last_name')
-        email=request.POST.get('email')
-        username=request.POST.get('username')
-        password=request.POST.get('password')
-        cpassword=request.POST.get('cpassword')
-
-        User.objects.create_user(first_name= fname ,last_name =lname ,email=email,username=username,password=password)
-        
-       
-
+    form = RegistrationForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
         return redirect('login')
 
-    return render(request, "register.html")
+    return render(request, "register.html", {"form": form})
 
 
 
